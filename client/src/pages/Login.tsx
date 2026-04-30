@@ -24,7 +24,7 @@ export default function Login() {
     setLoading(true)
     try {
       await login({ email, password })
-      toast.success('Welcome back! ðŸ‘‹')
+      toast.success('Welcome back! 👋')
       navigate('/dashboard')
     } catch (err: any) {
       toast.error(err || 'Failed to sign in')
@@ -91,7 +91,7 @@ export default function Login() {
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Password</label>
               <div style={{ position: 'relative' }}>
                 <Lock size={16} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-faint)' }} />
-                <input id="login-password" type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required className="input" style={{ paddingLeft: 44, paddingRight: 48 }} />
+                <input id="login-password" type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required className="input" style={{ paddingLeft: 44, paddingRight: 48 }} />
                 <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-faint)', cursor: 'pointer' }}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>

@@ -12,10 +12,10 @@ import { Sparkles as SparklesIcon } from 'lucide-react'
 const STEPS = ['Identity', 'Personality Style', 'Preview']
 
 const styles = [
-  { id: 'concise', label: 'Concise', desc: 'Short, punchy replies â€” gets to the point', emoji: 'âš¡' },
-  { id: 'detailed', label: 'Detailed', desc: 'Rich, expressive responses with depth', emoji: 'ðŸ“–' },
-  { id: 'poetic', label: 'Poetic', desc: 'Lyrical, creative, emotionally rich', emoji: 'ðŸŽ­' },
-  { id: 'casual', label: 'Texting Style', desc: 'Like a real text chat â€” lowercase, emojis', emoji: 'ðŸ“±' },
+  { id: 'concise', label: 'Concise', desc: 'Short, punchy replies â€” gets to the point', emoji: '⚡' },
+  { id: 'detailed', label: 'Detailed', desc: 'Rich, expressive responses with depth', emoji: '📖' },
+  { id: 'poetic', label: 'Poetic', desc: 'Lyrical, creative, emotionally rich', emoji: '🎭' },
+  { id: 'casual', label: 'Texting Style', desc: 'Like a real text chat â€” lowercase, emojis', emoji: '📱' },
 ]
 
 interface BotConfig {
@@ -37,7 +37,7 @@ const OPENAI_VOICES = [
 
 const defaultConfig: BotConfig = { 
   name: '', 
-  emoji: 'ðŸŒ™', 
+  emoji: '🌙', 
   personality: 'custom', 
   style: 'casual', 
   warmth: 70, 
@@ -61,7 +61,7 @@ const defaultConfig: BotConfig = {
   is3D: false
 }
 
-const EMOJIS = ['ðŸŒ™','ðŸ’«','ðŸ§ ','âœ¨','ðŸŽ‰','ðŸŒŒ','ðŸŒŠ','ðŸ”¥','ðŸ’œ','ðŸŒº','ðŸ¦‹','â­','ðŸŒ¸','ðŸ’Ž','ðŸŽ­','ðŸŒˆ']
+const EMOJIS = ['🌙','💫','🧠','✨','🎉','🌌','🌊','🔥','💜','🌻','🦋','â­','🌸','💎','🎭','🌈']
 
 function Slider({ label, value, onChange, color }: { label: string; value: number; onChange: (v: number) => void; color: string }) {
   return (
@@ -133,13 +133,13 @@ export default function CreateBot() {
 
       const newItem = await createCompanion(formData)
       addNotification({
-        title: 'Companion Created! âœ¨',
+        title: 'Companion Created! ✨',
         text: `${config.name} is now available for chat.`,
         time: 'Just now',
         icon: SparklesIcon,
         color: '#8B5CF6'
       })
-      toast.success(`${config.name} has been created! âœ¨`)
+      toast.success(`${config.name} has been created! ✨`)
       navigate(`/chat/${newItem.id}`)
     } catch (err: any) {
       toast.error(err || 'Failed to create companion')
@@ -287,7 +287,7 @@ export default function CreateBot() {
 
               {step === 2 && (
                 <div>
-                  <h2 style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 800, fontSize: '1.8rem', marginBottom: 8 }}>Meet {config.name} âœ¨</h2>
+                  <h2 style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 800, fontSize: '1.8rem', marginBottom: 8 }}>Meet {config.name} ✨</h2>
                   <div className="glass" style={{ borderRadius: 24, padding: 32, border: '1px solid rgba(139,92,246,0.3)', background: 'linear-gradient(135deg, rgba(139,92,246,0.08), transparent)', marginBottom: 24 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 24 }}>
                       <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--primary-gradient)', border: '3px solid rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', overflow: 'hidden' }}>

@@ -18,7 +18,7 @@ interface Message {
   companion?: { name: string; emoji: string; image_url: string; personality_mode?: string }
 }
 
-const EMOJIS = ['â¤ï¸', 'âœ¨', 'ðŸ”¥', 'ðŸ˜Š', 'ðŸ˜‚', 'ðŸ˜˜', 'ðŸ¥º', 'ðŸ˜', 'ðŸ¥°', 'ðŸ‘€', 'ðŸ’€', 'ðŸ’¯', 'ðŸŒ¸', 'ðŸ§¸', 'ðŸŒ™', 'ðŸ¦‹', 'âš¡', 'ðŸŒˆ', 'ðŸ­', 'ðŸŽ€']
+const EMOJIS = ['â¤ï¸', '✨', '🔥', '😊', '😂', '😘', '🥺', 'ðŸ˜', '🥰', '👀', '💀', '💯', '🌸', '🧸', '🌙', '🦋', '⚡', '🌈', 'ðŸ­', '🎀']
 
 export default function GroupChat() {
   const { roomId } = useParams<{ roomId: string }>()
@@ -318,7 +318,7 @@ export default function GroupChat() {
              const bColor = p.companion?.personality_mode === 'flirty' ? '#EC4899' : '#8B5CF6'
              return (
                <div key={i} style={{ width: 34, height: 34, borderRadius: '50%', background: `radial-gradient(circle, ${bColor}60, ${bColor}25)`, border: '2px solid var(--bg)', position: 'absolute', left: i * 14, zIndex: 10 - i, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', boxShadow: `0 0 15px ${bColor}20` }}>
-                 {p.companion?.image_url ? <img src={p.companion.image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (p.companion?.emoji || 'âœ¨')}
+                 {p.companion?.image_url ? <img src={p.companion.image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (p.companion?.emoji || '✨')}
                </div>
              )
           })}

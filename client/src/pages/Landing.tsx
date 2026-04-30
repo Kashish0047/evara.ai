@@ -38,8 +38,8 @@ const features = [
 ]
 
 const companions = [
-  { name: 'Community Companion', type: 'Community Built', emoji: 'âœ¨', color: '#8B5CF6', traits: ['Dynamic', 'Unique', 'Memory'],  image: '' },
-  { name: 'Your Next AI Friend', type: 'Create Yours',  emoji: 'ðŸ’«', color: '#EC4899', traits: ['Custom', 'Loyal', 'Adaptive'], image: '' },
+  { name: 'Community Companion', type: 'Community Built', emoji: '✨', color: '#8B5CF6', traits: ['Dynamic', 'Unique', 'Memory'],  image: '' },
+  { name: 'Your Next AI Friend', type: 'Create Yours',  emoji: '💫', color: '#EC4899', traits: ['Custom', 'Loyal', 'Adaptive'], image: '' },
 ]
 
 const steps = [

@@ -69,7 +69,7 @@ export default function Dashboard() {
     localStorage.setItem('user-name', displayName)
     localStorage.setItem('theme', theme)
     document.documentElement.setAttribute('data-theme', theme)
-    toast.success('Settings saved successfully! âœ¨')
+    toast.success('Settings saved successfully! ✨')
     setActivePanel(null)
   }
 
@@ -188,7 +188,7 @@ export default function Dashboard() {
           <div className="header-responsive" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 40 }}>
             <div>
               <h1 style={{ fontSize: '2.2rem', fontWeight: 900, fontFamily: 'Outfit,sans-serif', marginBottom: 8, letterSpacing: '-0.02em' }}>
-                Hey, <span className="gradient-text-aurora">{displayName}</span> ðŸ‘‹
+                Hey, <span className="gradient-text-aurora">{displayName}</span> 👋
               </h1>
               <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontWeight: 500 }}>
                 {activeTab === 'bots' ? `You have ${companions.length} active companions` : `${rooms.length} active group chats`}
@@ -266,7 +266,7 @@ export default function Dashboard() {
                     <div style={{ display: 'flex', position: 'relative', width: 72, height: 40 }}>
                       {room.participants?.slice(0, 3).map((p: any, idx: number) => (
                         <div key={idx} style={{ width: 40, height: 40, borderRadius: '50%', border: '3px solid var(--bg-card)', position: 'absolute', left: idx * 20, zIndex: 10 - idx, overflow: 'hidden', background: 'var(--bg-overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {p.companion?.image_url ? <img src={p.companion.image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (p.companion?.emoji || 'âœ¨')}
+                          {p.companion?.image_url ? <img src={p.companion.image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (p.companion?.emoji || '✨')}
                         </div>
                       ))}
                     </div>

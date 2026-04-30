@@ -20,7 +20,7 @@ interface Message {
   isNudge?: boolean;
 }
 
-const EMOJIS = ['â¤ï¸', 'âœ¨', 'ðŸ”¥', 'ðŸ˜Š', 'ðŸ˜‚', 'ðŸ˜˜', 'ðŸ¥º', 'ðŸ˜', 'ðŸ¥°', 'ðŸ‘€', 'ðŸ’€', 'ðŸ’¯', 'ðŸŒ¸', 'ðŸ§¸', 'ðŸŒ™', 'ðŸ¦‹', 'âš¡', 'ðŸŒˆ', 'ðŸ­', 'ðŸŽ€']
+const EMOJIS = ['â¤ï¸', '✨', '🔥', '😊', '😂', '😘', '🥺', 'ðŸ˜', '🥰', '👀', '💀', '💯', '🌸', '🧸', '🌙', '🦋', '⚡', '🌈', 'ðŸ­', '🎀']
 
 export default function Chat() {
   const { botId } = useParams<{ botId: string }>()
@@ -455,7 +455,7 @@ export default function Chat() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div style={{ width: 6, height: 6, borderRadius: '50%', background: getMoodColor() }} />
             <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-              {isTyping ? 'typing...' : `feeling ${mood} âœ¨`}
+              {isTyping ? 'typing...' : `feeling ${mood} ✨`}
             </span>
           </div>
         </div>

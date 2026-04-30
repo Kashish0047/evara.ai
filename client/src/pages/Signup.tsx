@@ -25,7 +25,7 @@ export default function Signup() {
     setLoading(true)
     try {
       await signup(form)
-      toast.success('Account created! Welcome to Evara ðŸŽ‰')
+      toast.success('Account created! Welcome to Evara 🎉')
       navigate('/dashboard')
     } catch (err: any) {
       toast.error(err || 'Failed to sign up')
@@ -78,7 +78,7 @@ export default function Signup() {
         </div>
         <div style={{ marginTop: 60, padding: '20px 24px', background: 'var(--bg-overlay)', borderRadius: 16, border: '1px solid var(--border)' }}>
           <div style={{ display: 'flex', gap: -8, marginBottom: 12 }}>
-            {['ðŸŒ™','ðŸ’«','ðŸ§ ','âœ¨'].map((e, i) => (
+            {['🌙','💫','🧠','✨'].map((e, i) => (
               <div key={i} style={{ width: 34, height: 34, borderRadius: '50%', background: `hsl(${i*60+240},60%,40%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '2px solid var(--bg)', marginLeft: i > 0 ? -10 : 0 }}>{e}</div>
             ))}
           </div>
@@ -95,7 +95,7 @@ export default function Signup() {
           <div className="glass" style={{ borderRadius: 28, padding: 'clamp(28px,6vw,44px)', border: '1px solid rgba(139,92,246,0.2)' }}>
             <div style={{ marginBottom: 32 }}>
               <h1 style={{ fontSize: '1.6rem', fontWeight: 700, fontFamily: 'Outfit,sans-serif', marginBottom: 8 }}>Create your account</h1>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Free forever â€¢ No credit card required</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Free forever • No credit card required</p>
             </div>
             <button
               type="button"
