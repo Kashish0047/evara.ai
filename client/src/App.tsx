@@ -26,9 +26,11 @@ function App() {
     const savedTheme = localStorage.getItem('theme') || 'dark'
     document.documentElement.setAttribute('data-theme', savedTheme)
 
-    // Clean up OAuth hash from URL
+    // Let Supabase process the OAuth hash first, then clean it up
     if (window.location.hash.includes('access_token')) {
-      window.history.replaceState(null, '', window.location.pathname)
+      setTimeout(() => {
+        window.history.replaceState(null, '', window.location.pathname)
+      }, 1000)
     }
   }, [])
 
