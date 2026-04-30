@@ -25,6 +25,11 @@ function App() {
     checkAuth()
     const savedTheme = localStorage.getItem('theme') || 'dark'
     document.documentElement.setAttribute('data-theme', savedTheme)
+
+    // Clean up OAuth hash from URL
+    if (window.location.hash.includes('access_token')) {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
   }, [])
 
   return (
