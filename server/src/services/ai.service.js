@@ -6,6 +6,7 @@ dotenv.config();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const GROQ_MODEL = "llama-3.3-70b-versatile";
+const GEMINI_MODEL = "gemini-3.8-flash";
 
 function selectModel(mode) {
   const m = mode.toLowerCase();
@@ -370,9 +371,8 @@ async function callGroq(systemPrompt, messages, options = {}) {
 }
 
 async function callGemini(systemPrompt, messages, options = {}) {
-  const modelName = "gemini-1.5-flash";
   const model = genAI.getGenerativeModel({
-    model: modelName,
+    model: GEMINI_MODEL,
     systemInstruction: systemPrompt,
     safetySettings: [
       { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
@@ -468,6 +468,9 @@ export async function generateResponse({
     groupContext,
   );
   const model = selectModel(companion.personality_mode);
+  const primaryModelName = model === "groq" ? GROQ_MODEL : GEMINI_MODEL;
+
+  console.info(`[AI] request provider=${model} model=${primaryModelName}`);
 
   try {
     let responseText = "";
@@ -481,25 +484,44 @@ export async function generateResponse({
       usedModel = "gemini";
     }
 
+    console.info(
+      `[AI] response provider=${usedModel} model=${primaryModelName}`,
+    );
     return { text: cleanResponse(responseText), model: usedModel };
   } catch (err) {
-    console.warn(`[AI] ${model} failed, trying fallback...`, err.message);
+    console.warn(
+      `[AI] provider=${model} model=${primaryModelName} failed, trying fallback...`,
+      err.message,
+    );
     try {
       if (model === "groq") {
+        const fallbackText = await callGemini(systemPrompt, messages);
+        console.info(
+          `[AI] fallback response provider=gemini model=${GEMINI_MODEL}`,
+        );
         return {
-          text: cleanResponse(await callGemini(systemPrompt, messages)),
+          text: cleanResponse(fallbackText),
           model: "gemini-fallback",
         };
       } else {
+        const fallbackText = await callGroq(systemPrompt, messages, {
+          isFallback: true,
+        });
+        console.info(
+          `[AI] fallback response provider=groq model=${GROQ_MODEL}`,
+        );
         return {
-          text: cleanResponse(
-            await callGroq(systemPrompt, messages, { isFallback: true }),
-          ),
+          text: cleanResponse(fallbackText),
           model: "groq-fallback",
         };
       }
     } catch (fallbackErr) {
-      console.error("[AI] All providers failed:", fallbackErr.message);
+      const fallbackProvider = model === "groq" ? "gemini" : "groq";
+      const fallbackModelName = model === "groq" ? GEMINI_MODEL : GROQ_MODEL;
+      console.error(
+        `[AI] both providers failed; primary=${model}/${primaryModelName}; fallback=${fallbackProvider}/${fallbackModelName}`,
+        fallbackErr.message,
+      );
       return {
         text: "I'm just thinking about you... hope your day is going well! ✨",
         model: "error-fallback",
